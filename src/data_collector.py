@@ -123,7 +123,7 @@ class StockDataCollector:
  ERRO: Não foi possível coletar dados reais após {max_retries} tentativas!
 {'='*70}
 
-💡 SOLUÇÕES POSSÍVEIS:
+ SOLUÇÕES POSSÍVEIS:
 
 1. VERIFIQUE SUA CONEXÃO:
    - Teste: ping www.google.com
@@ -304,12 +304,7 @@ def main():
     
     # Configurações - ALTERE AQUI PARA SUA AÇÃO ESCOLHIDA
     SYMBOL = 'AAPL'  # Exemplo: Apple Inc.
-    # Outros exemplos:
-    # 'GOOGL' - Alphabet/Google
-    # 'MSFT' - Microsoft
-    # 'PETR4.SA' - Petrobras (Brasil)
-    # 'VALE3.SA' - Vale (Brasil)
-    # 'DIS' - Disney
+    
     
     START_DATE = '2019-01-01'
     END_DATE = '2024-01-31'

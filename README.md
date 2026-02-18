@@ -122,19 +122,18 @@ docker run -p 8000:8000 lstm-stock-predictor
 ##  Autores
 
 David Araujo de Moraes
-
 david.a.moraes@hotmail.com
+
 Ibni Borges dos Santos
-
 ibni.borges@gmail.com
+
 Ederson Carvalhar Fernandes
-
 ederson.fernandes@gmail.com
+
 Filipe Ferreira
-
 filipeferreira359@gmail.com
-Fernando Henrique Francesco de Oliveira
 
+Fernando Henrique Francesco de Oliveira
 fernandohenriquefh@hotmail.com
 
 - GitHub: [@ecfernandes](https://github.com/ecfernandes)
