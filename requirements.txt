@@ -1,0 +1,27 @@
+# Coleta de dados
+yfinance>=0.2.40
+pandas>=2.2.3
+numpy>=1.26.4,<2.0.0
+
+# Machine Learning e Deep Learning
+tensorflow>=2.16.1
+scikit-learn>=1.5.0
+
+# Visualização
+matplotlib>=3.9.0
+seaborn>=0.13.2
+plotly>=5.22.0
+
+# API
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.8.0
+
+# Utilidades
+python-dotenv>=1.0.1
+joblib>=1.4.0
+requests>=2.32.0
+
+# Monitoramento e Logging
+prometheus-client>=0.20.0
+python-multipart>=0.0.9

@@ -1,0 +1,19 @@
+============================================================
+MÉTRICAS DO MODELO LSTM - PREDIÇÃO DE AÇÕES
+============================================================
+
+Informações do Modelo:
+Data/Hora: 2026-02-17 18:01:14
+Símbolo: AAPL
+Período: 2018-01-01 a 2024-12-31
+Sequência: 60 dias
+Épocas treinadas: 7
+
+Métricas de Desempenho:
+------------------------------------------------------------
+Loss (MSE): 0.001096
+MAE (Mean Absolute Error): 0.121926
+MSE (Mean Squared Error): 0.023059
+RMSE (Root Mean Squared Error): 0.151852
+MAPE (Mean Absolute Percentage Error): 16.28%
+============================================================
