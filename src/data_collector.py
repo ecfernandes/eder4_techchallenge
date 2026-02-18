@@ -71,7 +71,7 @@ class StockDataCollector:
                     print(f"\n[Tentativa {attempt + 1}/{max_retries}]")
                 
                 # MÉTODO 1: Usar yf.download() direto (mais robusto)
-                print(f"🔄 Método 1: Usando yf.download()...")
+                print(f" Método 1: Usando yf.download()...")
                 self.data = yf.download(
                     self.symbol,
                     start=self.start_date,
@@ -82,7 +82,7 @@ class StockDataCollector:
                 
                 # Se o método 1 falhar, tentar método 2
                 if self.data is None or self.data.empty:
-                    print(f"🔄 Método 2: Usando Ticker.history()...")
+                    print(f" Método 2: Usando Ticker.history()...")
                     ticker = yf.Ticker(self.symbol)
                     self.data = ticker.history(
                         start=self.start_date,
@@ -104,23 +104,23 @@ class StockDataCollector:
                     
             except Exception as e:
                 error_msg = str(e)
-                print(f"\n❌ Erro na tentativa {attempt + 1}: {error_msg}")
+                print(f"\n Erro na tentativa {attempt + 1}: {error_msg}")
                 
                 # Debug adicional
                 if "empty" in error_msg.lower():
-                    print(f"   ⚠️ DataFrame vazio - símbolo {self.symbol} pode estar incorreto")
+                    print(f"    DataFrame vazio - símbolo {self.symbol} pode estar incorreto")
                 elif "connection" in error_msg.lower() or "timeout" in error_msg.lower():
-                    print(f"   ⚠️ Problema de conexão com Yahoo Finance")
+                    print(f"    Problema de conexão com Yahoo Finance")
                 
                 if attempt < max_retries - 1:
                     wait_time = 2 ** attempt  # Backoff exponencial: 1s, 2s, 4s
-                    print(f"⏳ Aguardando {wait_time}s antes de tentar novamente...")
+                    print(f" Aguardando {wait_time}s antes de tentar novamente...")
                     time.sleep(wait_time)
         
         # Se chegou aqui, todas as tentativas falharam
         error_msg = f"""
 {'='*70}
-❌ ERRO: Não foi possível coletar dados reais após {max_retries} tentativas!
+ ERRO: Não foi possível coletar dados reais após {max_retries} tentativas!
 {'='*70}
 
 💡 SOLUÇÕES POSSÍVEIS:
@@ -149,7 +149,7 @@ class StockDataCollector:
 {'='*70}
 """
         print(error_msg)
-        print("\n⚠️  ATIVANDO FALLBACK: Gerando dados sintéticos...\n")
+        print("\n  ATIVANDO FALLBACK: Gerando dados sintéticos...\n")
         return self.generate_synthetic_data()
     
     def generate_synthetic_data(self, base_price: float = 150.0, volatility: float = 0.02) -> pd.DataFrame:
@@ -163,7 +163,7 @@ class StockDataCollector:
         Returns:
             DataFrame com dados sintéticos no formato yfinance
         """
-        print(f"📊 Gerando dados SINTÉTICOS para {self.symbol}...")
+        print(f" Gerando dados SINTÉTICOS para {self.symbol}...")
         print(f"Período: {self.start_date} até {self.end_date}")
         
         # Se já temos alguns dados reais, usar suas características
@@ -217,7 +217,7 @@ class StockDataCollector:
             self.data = self.data[~self.data.index.duplicated(keep='first')]  # Remover duplicatas
             self.data_composition['synthetic'] = len(synthetic_data)
         else:
-            print(f"\n⚠️  100% SINTÉTICO: {len(synthetic_data)} registros")
+            print(f"\n  100% SINTÉTICO: {len(synthetic_data)} registros")
             self.data = synthetic_data
             self.data_composition['real'] = 0
             self.data_composition['synthetic'] = len(synthetic_data)
@@ -293,7 +293,7 @@ class StockDataCollector:
             return info
             
         except Exception as e:
-            print(f"\n⚠️ Não foi possível obter informações detalhadas de {self.symbol}")
+            print(f"\n Não foi possível obter informações detalhadas de {self.symbol}")
             print(f"Motivo: {str(e)}")
             print("Continuando com coleta de dados históricos...\n")
             return {}
